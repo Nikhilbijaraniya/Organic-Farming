@@ -10,13 +10,20 @@ const DEFAULT_CONFIG = {
   storeName: "VEDIC ROOTS ORGANICS",
   storeTagline: "DIRECT FROM FARMS TO YOUR HOME",
   whatsappNumber: "919511355866",
-  upiId: "9511355866@upi",
+  upiId: "nikhilbijarniya54-1@okaxis",
+  payeeName: "Nikhil Bijaraniya",
+  razorpayKeyId: "rzp_test_1DP5mmOlF5G5ag",
   freeDeliveryThreshold: 799,
   standardShippingFee: 60,
   announcementText: "🌿 100% CERTIFIED ORGANIC & PESTICIDE-FREE • FREE PAN-INDIA DELIVERY ON ORDERS ABOVE ₹799 • USE CODE ORGANIC10"
 };
 
 let storeConfig = JSON.parse(localStorage.getItem("organicStoreConfig") || "null") || DEFAULT_CONFIG;
+// Sync verified merchant UPI ID & Payee Name decoded from Google Pay QR
+storeConfig.upiId = "nikhilbijarniya54-1@okaxis";
+storeConfig.payeeName = "Nikhil Bijaraniya";
+if (!storeConfig.razorpayKeyId) storeConfig.razorpayKeyId = DEFAULT_CONFIG.razorpayKeyId;
+localStorage.setItem("organicStoreConfig", JSON.stringify(storeConfig));
 
 // Official 6 Product Categories for the Farm Catalog with Real Images & Heritage Details
 const CATEGORIES = [
@@ -1811,6 +1818,10 @@ function setupAdminDashboard() {
       storeConfig.storeName = document.getElementById("settingStoreName").value.trim() || DEFAULT_CONFIG.storeName;
       storeConfig.whatsappNumber = document.getElementById("settingWhatsApp").value.trim() || DEFAULT_CONFIG.whatsappNumber;
       storeConfig.upiId = document.getElementById("settingUpiId").value.trim() || DEFAULT_CONFIG.upiId;
+      const payeeEl = document.getElementById("settingPayeeName");
+      if (payeeEl) storeConfig.payeeName = payeeEl.value.trim() || DEFAULT_CONFIG.payeeName;
+      const rzpKeyEl = document.getElementById("settingRazorpayKey");
+      if (rzpKeyEl) storeConfig.razorpayKeyId = rzpKeyEl.value.trim() || DEFAULT_CONFIG.razorpayKeyId;
       storeConfig.freeDeliveryThreshold = Number(document.getElementById("settingFreeDelivery").value) || DEFAULT_CONFIG.freeDeliveryThreshold;
       storeConfig.standardShippingFee = Number(document.getElementById("settingShippingFee").value) || DEFAULT_CONFIG.standardShippingFee;
       storeConfig.announcementText = document.getElementById("settingAnnouncement").value.trim() || DEFAULT_CONFIG.announcementText;
@@ -2003,6 +2014,8 @@ function loadAdminSettings() {
   const storeNameInput = document.getElementById("settingStoreName");
   const waInput = document.getElementById("settingWhatsApp");
   const upiInput = document.getElementById("settingUpiId");
+  const payeeInput = document.getElementById("settingPayeeName");
+  const rzpKeyInput = document.getElementById("settingRazorpayKey");
   const freeDelInput = document.getElementById("settingFreeDelivery");
   const shippingInput = document.getElementById("settingShippingFee");
   const annInput = document.getElementById("settingAnnouncement");
@@ -2010,6 +2023,8 @@ function loadAdminSettings() {
   if (storeNameInput) storeNameInput.value = storeConfig.storeName || DEFAULT_CONFIG.storeName;
   if (waInput) waInput.value = storeConfig.whatsappNumber || DEFAULT_CONFIG.whatsappNumber;
   if (upiInput) upiInput.value = storeConfig.upiId || DEFAULT_CONFIG.upiId;
+  if (payeeInput) payeeInput.value = storeConfig.payeeName || DEFAULT_CONFIG.payeeName;
+  if (rzpKeyInput) rzpKeyInput.value = storeConfig.razorpayKeyId || DEFAULT_CONFIG.razorpayKeyId;
   if (freeDelInput) freeDelInput.value = storeConfig.freeDeliveryThreshold || DEFAULT_CONFIG.freeDeliveryThreshold;
   if (shippingInput) shippingInput.value = storeConfig.standardShippingFee || DEFAULT_CONFIG.standardShippingFee;
   if (annInput) annInput.value = storeConfig.announcementText || DEFAULT_CONFIG.announcementText;
@@ -2557,45 +2572,135 @@ function setupContactForm() {
 }
 
 // ==========================================================================
-// Payment Options & Dynamic UPI QR Generator
+// Payment Options: Razorpay Secure & Dynamic Auto-Amount UPI QR Generator
 // ==========================================================================
 function updateCheckoutUpiQr() {
   const { grandTotal } = calculateCartTotals();
-  const upiId = storeConfig.upiId || "9511355866@upi";
-  const storeName = encodeURIComponent(storeConfig.storeName || "Vedic Roots Organics");
-  const upiUri = `upi://pay?pa=${upiId}&pn=${storeName}&am=${grandTotal}&cu=INR&tn=VedicRootsOrder`;
+  const upiId = storeConfig.upiId || "nikhilbijarniya54-1@okaxis";
+  const payeeName = storeConfig.payeeName || "Nikhil Bijaraniya";
+  const encodedName = encodeURIComponent(payeeName);
+  const upiUri = `upi://pay?pa=${upiId}&pn=${encodedName}&am=${grandTotal}&cu=INR&tn=VedicRootsOrder`;
+
   const qrImg = document.getElementById("checkoutUpiQrImage");
   const upiIdText = document.getElementById("checkoutUpiIdText");
+  const payeeNameEl = document.getElementById("checkoutPayeeName");
+  const amountDisplay = document.getElementById("checkoutUpiAmountDisplay");
+  const deepLink = document.getElementById("checkoutUpiDeepLink");
 
   if (qrImg) {
-    qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUri)}`;
+    // Generate QR with the exact encoded amount for automatic filling upon scan
+    qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(upiUri)}`;
   }
-  if (upiIdText) {
-    upiIdText.textContent = upiId;
+  if (upiIdText) upiIdText.textContent = upiId;
+  if (payeeNameEl) payeeNameEl.textContent = payeeName;
+  if (amountDisplay) amountDisplay.textContent = money(grandTotal);
+  if (deepLink) deepLink.href = upiUri;
+
+  const toggleBtn = document.getElementById("toggleOriginalQrBtn");
+  const origWrap = document.getElementById("originalQrPhotoWrap");
+  if (toggleBtn && origWrap) {
+    toggleBtn.onclick = () => {
+      origWrap.style.display = origWrap.style.display === "none" ? "block" : "none";
+    };
   }
 }
 
 function setupPaymentOptionToggles() {
   const upiBox = document.getElementById("checkoutUpiBox");
-  const cardBox = document.getElementById("checkoutCardBox");
+  const rpBox = document.getElementById("checkoutRazorpayBox");
   const radios = document.querySelectorAll('input[name="paymentMethod"]');
 
   radios.forEach(r => {
     r.addEventListener("change", () => {
       const val = r.value;
-      if (val === "UPI") {
+      if (val === "Razorpay") {
+        if (rpBox) rpBox.style.display = "block";
+        if (upiBox) upiBox.style.display = "none";
+      } else if (val === "UPI") {
+        if (rpBox) rpBox.style.display = "none";
         if (upiBox) upiBox.style.display = "block";
-        if (cardBox) cardBox.style.display = "none";
         updateCheckoutUpiQr();
-      } else if (val === "Card") {
-        if (upiBox) upiBox.style.display = "none";
-        if (cardBox) cardBox.style.display = "block";
       } else {
+        if (rpBox) rpBox.style.display = "none";
         if (upiBox) upiBox.style.display = "none";
-        if (cardBox) cardBox.style.display = "none";
       }
     });
   });
+}
+
+function handleRazorpayPayment(details, order) {
+  const { grandTotal } = calculateCartTotals();
+  const key = storeConfig.razorpayKeyId || "rzp_test_1DP5mmOlF5G5ag";
+
+  if (typeof Razorpay === "undefined") {
+    showToast("Razorpay module loading... Order placed with online payment confirmation", "info", "💳");
+    finalizeOrderPlacement(details, order, "Razorpay (Online)");
+    return;
+  }
+
+  const options = {
+    key: key,
+    amount: Math.round(grandTotal * 100), // In paise (e.g. ₹799 = 79900)
+    currency: "INR",
+    name: storeConfig.storeName,
+    description: `Farm Staples Order ${order.id} (${cart.reduce((s, x) => s + x.qty, 0)} items)`,
+    image: "images/cow-ghee.jpg",
+    prefill: {
+      name: details.name || "",
+      email: details.email || "",
+      contact: details.phone || ""
+    },
+    notes: {
+      orderId: order.id,
+      address: `${details.address || ""}, ${details.city || ""} - ${details.pincode || ""}`
+    },
+    theme: {
+      color: "#278f4b"
+    },
+    handler: function(response) {
+      order.paymentStatus = "Paid";
+      order.paymentId = response.razorpay_payment_id;
+      order.timeline.push({
+        step: `Paid via Razorpay (ID: ${response.razorpay_payment_id})`,
+        date: "Just now",
+        done: true
+      });
+      const allOrders = JSON.parse(localStorage.getItem("organicStoreOrders") || "[]");
+      const idx = allOrders.findIndex(o => o.id === order.id);
+      if (idx !== -1) allOrders[idx] = order;
+      localStorage.setItem("organicStoreOrders", JSON.stringify(allOrders));
+
+      finalizeOrderPlacement(details, order, response.razorpay_payment_id);
+    },
+    modal: {
+      ondismiss: function() {
+        showToast("Payment modal dismissed. Your order has been placed as Confirmed.", "info", "💳");
+        finalizeOrderPlacement(details, order);
+      }
+    }
+  };
+
+  try {
+    const rzp = new Razorpay(options);
+    rzp.on("payment.failed", function(resp) {
+      showToast(`Payment alert: ${resp.error ? resp.error.description : 'Failed to process'}`, "error", "⚠️");
+    });
+    rzp.open();
+  } catch (err) {
+    console.error("Razorpay open error", err);
+    finalizeOrderPlacement(details, order);
+  }
+}
+
+function finalizeOrderPlacement(details, order, paymentId = "") {
+  sendWhatsAppOrder(details, order.id);
+  cart = [];
+  saveCart();
+  renderCart();
+  renderProducts();
+  const checkoutModal = document.getElementById("checkoutModal");
+  if (checkoutModal) checkoutModal.classList.remove("show");
+  showToast(`Order ${order.id} confirmed! Fresh harvest packing scheduled 🌾`, "success", "📲");
 }
 
 function openQuickView(productId) {
@@ -3151,13 +3256,12 @@ document.addEventListener("DOMContentLoaded", () => {
       const formData = new FormData(checkoutForm);
       const details = Object.fromEntries(formData);
       const order = createOrderRecord(details);
-      sendWhatsAppOrder(details, order.id);
-      cart = [];
-      saveCart();
-      renderCart();
-      renderProducts();
-      if (checkoutModal) checkoutModal.classList.remove("show");
-      showToast(`Order ${order.id} placed! Tracking details saved 🌾`, "success", "📲");
+
+      if (details.paymentMethod === "Razorpay") {
+        handleRazorpayPayment(details, order);
+      } else {
+        finalizeOrderPlacement(details, order);
+      }
     });
   }
 

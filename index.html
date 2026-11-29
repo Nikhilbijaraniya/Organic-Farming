@@ -13,7 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2.5">
+  <link rel="stylesheet" href="style.css?v=2.6">
+  <!-- Razorpay Checkout Official Standard Integration -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -1070,9 +1072,17 @@
           <h4>Choose Payment Method</h4>
           <div class="payment-options">
             <label class="payment-radio">
-              <input type="radio" name="paymentMethod" value="UPI" checked>
+              <input type="radio" name="paymentMethod" value="Razorpay" checked>
               <div class="radio-content">
-                <strong>⚡ Direct UPI & QR Code</strong>
+                <strong>💳 Pay Online via Razorpay</strong>
+                <small>UPI (GPay/PhonePe), Cards, NetBanking, Wallets</small>
+              </div>
+            </label>
+
+            <label class="payment-radio">
+              <input type="radio" name="paymentMethod" value="UPI">
+              <div class="radio-content">
+                <strong>⚡ Direct UPI & QR Code (Amount Pre-filled)</strong>
                 <small>Google Pay, PhonePe, Paytm, BHIM</small>
               </div>
             </label>
@@ -1086,14 +1096,6 @@
             </label>
 
             <label class="payment-radio">
-              <input type="radio" name="paymentMethod" value="Card">
-              <div class="radio-content">
-                <strong>💳 Debit / Credit Card</strong>
-                <small>Visa, Mastercard, RuPay</small>
-              </div>
-            </label>
-
-            <label class="payment-radio">
               <input type="radio" name="paymentMethod" value="WhatsApp">
               <div class="radio-content">
                 <strong>💬 Instant WhatsApp Order</strong>
@@ -1102,42 +1104,64 @@
             </label>
           </div>
 
+          <!-- Razorpay Sub-Box -->
+          <div class="payment-sub-panel" id="checkoutRazorpayBox">
+            <div class="razorpay-preview-card">
+              <div class="rp-badge-row">
+                <span class="rp-logo">🔒 Razorpay Secure Checkout</span>
+                <span class="rp-tag">Instant Payment Confirmation</span>
+              </div>
+              <p style="font-size:0.84rem; color:var(--ink-light); margin:6px 0 10px;">
+                Clicking confirm opens the official 100% secure Razorpay checkout modal with the exact order amount automatically pre-filled.
+              </p>
+              <div class="rp-payment-methods-strip">
+                <span class="pay-tag">⚡ Google Pay</span>
+                <span class="pay-tag">⚡ PhonePe</span>
+                <span class="pay-tag">⚡ Paytm</span>
+                <span class="pay-tag">💳 Credit/Debit Cards</span>
+                <span class="pay-tag">🏛️ NetBanking</span>
+                <span class="pay-tag">👛 Wallets</span>
+              </div>
+            </div>
+          </div>
+
           <!-- Dynamic UPI QR Sub-Box -->
-          <div class="payment-sub-panel" id="checkoutUpiBox">
+          <div class="payment-sub-panel" id="checkoutUpiBox" style="display:none;">
             <div class="upi-qr-card">
               <div class="upi-qr-image-wrap">
                 <img id="checkoutUpiQrImage" src="" alt="Scan UPI QR Code to Pay" class="upi-qr-img">
               </div>
               <div class="upi-qr-text">
-                <strong>Scan & Pay via any UPI App</strong>
-                <p>Scan with GPay, PhonePe, Paytm or BHIM.<br>UPI ID: <code id="checkoutUpiIdText">9511355866@upi</code></p>
-                <div class="upi-app-buttons">
-                  <span class="upi-pill">Google Pay</span>
-                  <span class="upi-pill">PhonePe</span>
-                  <span class="upi-pill">Paytm</span>
-                  <span class="upi-pill">BHIM</span>
+                <div class="upi-payee-badge">
+                  <span style="font-size:0.75rem; color:var(--muted); text-transform:uppercase;">Verified Payee:</span>
+                  <strong id="checkoutPayeeName" style="display:block; color:var(--green); font-size:1.05rem;">Nikhil Bijaraniya</strong>
+                </div>
+                <p style="margin:4px 0 6px; font-size:0.84rem;">
+                  UPI ID: <code id="checkoutUpiIdText">nikhilbijarniya54-1@okaxis</code>
+                </p>
+                <div class="upi-amount-pill">
+                  <span style="font-size:0.8rem; color:var(--muted);">Payable Order Total: </span>
+                  <strong id="checkoutUpiAmountDisplay" style="color:var(--green); font-size:1.1rem;">₹0</strong>
+                  <small style="display:block; color:#278f4b; font-size:0.75rem; margin-top:2px; font-weight:600;">
+                    ✓ Exact amount is automatically pre-filled in your UPI app upon scanning!
+                  </small>
+                </div>
+
+                <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px;">
+                  <a id="checkoutUpiDeepLink" href="#" class="primary-btn upi-app-link-btn" style="padding:6px 14px; font-size:0.78rem; text-decoration:none;">
+                    📱 Pay Directly in UPI App
+                  </a>
+                  <button type="button" class="link-btn" id="toggleOriginalQrBtn" style="font-size:0.75rem; color:var(--green); text-decoration:underline;">
+                    View Original GPay QR Photo 🔍
+                  </button>
+                </div>
+
+                <div id="originalQrPhotoWrap" style="display:none; margin-top:10px; background:#fff; padding:8px; border-radius:6px; border:1px solid var(--border); text-align:center;">
+                  <img src="images/nikhil-gpay-qr.jpg" alt="Nikhil Bijaraniya GPay QR" style="width:170px; height:170px; object-fit:contain; border-radius:4px;">
+                  <small style="display:block; color:var(--muted); font-size:0.72rem; margin-top:4px;">Direct Google Pay QR</small>
                 </div>
               </div>
             </div>
-          </div>
-
-          <!-- Card Sub-Box -->
-          <div class="payment-sub-panel" id="checkoutCardBox" style="display:none;">
-            <div class="card-inputs-grid">
-              <label class="form-group full-col">
-                <span>Card Number</span>
-                <input type="text" id="checkoutCardNum" placeholder="1234 5678 9012 3456" maxlength="19">
-              </label>
-              <label class="form-group">
-                <span>Expiry Date</span>
-                <input type="text" id="checkoutCardExp" placeholder="MM/YY" maxlength="5">
-              </label>
-              <label class="form-group">
-                <span>CVV</span>
-                <input type="password" id="checkoutCardCvv" placeholder="123" maxlength="4">
-              </label>
-            </div>
-            <p class="small-text" style="color: var(--muted); margin-top: 6px;">🔒 256-Bit Bank Grade SSL Encrypted Checkout</p>
           </div>
         </div>
 
@@ -1419,8 +1443,16 @@
                 <input type="text" id="settingWhatsApp" required>
               </label>
               <label class="form-group">
-                <span>UPI ID for Direct QR Payments (e.g. 9511355866@upi)</span>
+                <span>UPI ID for Direct QR Payments (e.g. nikhilbijarniya54-1@okaxis)</span>
                 <input type="text" id="settingUpiId" required>
+              </label>
+              <label class="form-group">
+                <span>Payee Name for UPI QR (e.g. Nikhil Bijaraniya)</span>
+                <input type="text" id="settingPayeeName" required>
+              </label>
+              <label class="form-group">
+                <span>Razorpay Key ID (rzp_test_... or rzp_live_...)</span>
+                <input type="text" id="settingRazorpayKey" placeholder="rzp_test_1DP5mmOlF5G5ag">
               </label>
               <label class="form-group">
                 <span>Free Delivery Minimum Order Amount (₹)</span>
@@ -1445,6 +1477,6 @@
   <!-- Floating Toast Notifications Container -->
   <div class="toast-container" id="toastContainer"></div>
 
-  <script src="app.js?v=2.5"></script>
+  <script src="app.js?v=2.6"></script>
 </body>
 </html>

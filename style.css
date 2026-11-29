@@ -4397,4 +4397,63 @@ h1, h2, h3, h4 {
   font-size: 0.82rem;
 }
 
+/* Razorpay & Enhanced UPI Styles */
+.razorpay-preview-card {
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  margin-top: 6px;
+}
+
+.rp-badge-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rp-logo {
+  font-weight: 700;
+  color: #0284c7;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rp-tag {
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.rp-payment-methods-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.upi-payee-badge {
+  font-size: 0.82rem;
+  color: var(--green);
+  margin-bottom: 4px;
+}
+
+.upi-amount-pill {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin: 8px 0;
+  font-size: 0.88rem;
+}
+
+
 
