@@ -3,12 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Pure, 100% chemical-free organic essentials directly from traditional farms to your home. A2 Desi Ghee, Stone-ground Atta, Traditional Rice, Unpolished Dals, and Cold-pressed Oils.">
+  <meta name="description" content="Pure, 100% chemical-free organic essentials directly from traditional farms to your home. Pure Cow & Buffalo A2 Bilona Ghee, Stone-ground Sharbati Atta, Wood-pressed Sarso Oil, Unpolished Dals, Gobar Uple & Ancient Millets.">
+  <meta name="keywords" content="organic food, desi cow ghee, a2 bilona ghee, buffalo ghee, sharbati wheat, kachi ghani sarso tel, unpolished dal, cow dung cakes, bajra, juar millets, vedic roots">
+  <meta property="og:title" content="Vedic Roots Organics | 100% Pure Farm-to-Home Essentials">
+  <meta property="og:description" content="Direct from rural farms: pure A2 Bilona Cow & Buffalo Ghee, stone-ground flours, wood-pressed oils & unpolished staples.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/cow-ghee.jpg">
   <title>Vedic Roots Organics | Pure Farm-to-Home Essentials</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "Vedic Roots Organics",
+    "description": "100% chemical-free organic grocery staples direct from Indian natural farms.",
+    "telephone": "+91-95113-55866",
+    "email": "support@vedicroots.in",
+    "priceRange": "₹₹",
+    "paymentAccepted": "Cash on Delivery, UPI, Debit Card, Credit Card, NetBanking"
+  }
+  </script>
 </head>
 <body>
   <!-- Top Announcement Bar -->
@@ -40,8 +57,10 @@
       <a href="#shop">All Products</a>
       <a href="#whyus">Why Choose Us</a>
       <a href="#about">Our Story</a>
+      <a href="#contact">Contact Us</a>
       <a href="#testimonials">Reviews</a>
       <a href="#faq">FAQs</a>
+      <a href="#" id="trackOrderNavBtn">Track Order</a>
     </nav>
 
     <!-- Header Actions (Search, Wishlist, WhatsApp, Bag, Mobile Toggle) -->
@@ -73,6 +92,12 @@
           </div>
         </div>
       </div>
+
+      <!-- Customer Account Button -->
+      <button class="account-btn-header" id="accountOpenBtn" aria-label="Customer Account" title="My Account">
+        <span class="account-btn-icon">👤</span>
+        <span class="account-btn-label" id="headerAccountLabel">Sign In</span>
+      </button>
 
       <!-- Wishlist Toggle Button -->
       <button class="wishlist-btn-header" id="wishlistOpen" aria-label="View Saved Wishlist" title="View Saved Wishlist">
@@ -112,8 +137,10 @@
       <a href="#shop" class="mobile-link">All Products</a>
       <a href="#whyus" class="mobile-link">Why Choose Us</a>
       <a href="#about" class="mobile-link">Our Story</a>
+      <a href="#contact" class="mobile-link">Contact Us</a>
       <a href="#testimonials" class="mobile-link">Customer Reviews</a>
       <a href="#faq" class="mobile-link">FAQs</a>
+      <a href="#" class="mobile-link" id="mobileAccountBtn">👤 My Account (<span id="mobileAccountStatus">Sign In</span>)</a>
       <a href="#" class="mobile-link" id="mobileWishlistBtn">❤️ My Wishlist (<span id="mobileWishlistCount">0</span>)</a>
       <a href="#" class="mobile-link" id="mobileTrackBtn">📦 Track Order</a>
       <a href="#" class="mobile-link" id="mobileAdminBtn">⚙️ Store Owner Portal</a>
@@ -214,6 +241,7 @@
     </section>
 
     <!-- Product Categories Visual Explorer Strip (10 Categories) -->
+    <!-- Product Categories Visual Explorer -->
     <section class="category-explorer-strip" id="categories">
       <div class="category-explorer-header">
         <div>
@@ -225,6 +253,7 @@
       
       <div class="category-chips-scroll" id="categoryChipsContainer">
         <!-- 10 Categories injected dynamically by app.js -->
+        <!-- Rendered dynamically by app.js with real photos and item counts -->
       </div>
     </section>
 
@@ -257,8 +286,14 @@
       </div>
 
       <!-- Categories Filter Tabs (10 Categories) -->
+      <!-- Categories Filter Tabs -->
       <div class="category-tabs" id="categoryFilters">
         <!-- Rendered via JS -->
+      </div>
+
+      <!-- Category Spotlight Info Banner -->
+      <div class="category-spotlight" id="categorySpotlight">
+        <!-- Injected dynamically by app.js -->
       </div>
 
       <!-- Active Filters & Count Info -->
@@ -373,11 +408,7 @@
             <p>Sehore Sharbati wheat, bajra, and juar are ground slowly on natural stone mills without heating, ensuring dietary fiber, wheat germ, and sweet natural taste remain untouched.</p>
           </div>
 
-          <div class="standard-card">
-            <span class="standard-icon">🥣</span>
-            <h4>Naturally Sun-Dried & Unpolished</h4>
-            <p>Our Desi Kala Chana and Toor Dal are dried naturally under the sun and kept 100% unpolished, without artificial water washes or synthetic polish coatings.</p>
-          </div>
+          
         </div>
       </div>
     </section>
@@ -439,6 +470,127 @@
             <a href="https://wa.me/919511355866?text=Hello!%20I%20would%20like%20to%20know%20more%20about%20your%20organic%20farm%20harvest." target="_blank" class="primary-btn">
               Connect with Farm Desk on WhatsApp ↗
             </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Contact Us Section -->
+    <section class="contact-section" id="contact">
+      <div class="section-header text-center">
+        <span class="section-tag">GET IN TOUCH</span>
+        <h2>Farm Desk & Customer Support</h2>
+        <p>Direct communication with our traditional farm collective desk. We are here to answer questions regarding purity, bulk orders, and delivery status.</p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Contact Cards & Info -->
+        <div class="contact-info-col">
+          <div class="contact-card">
+            <div class="contact-icon-box">📞</div>
+            <div>
+              <strong>Helpline & WhatsApp Orders</strong>
+              <p>+91 95113 55866 (Mon – Sat, 9:00 AM – 8:00 PM IST)</p>
+              <a href="https://wa.me/919511355866" target="_blank" class="contact-action-link">Chat on WhatsApp ↗</a>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-icon-box">✉️</div>
+            <div>
+              <strong>Email Customer Desk</strong>
+              <p>support@vedicroots.in • order@vedicroots.in</p>
+              <a href="mailto:support@vedicroots.in" class="contact-action-link">Write to Us ↗</a>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-icon-box">📍</div>
+            <div>
+              <strong>Dispatch & Sourcing Hubs</strong>
+              <p>Wardha & Pune (Maharashtra) • Sehore & Ujjain (Madhya Pradesh)</p>
+              <span class="small-text" style="color: var(--muted);">Direct doorstep pan-India express shipping</span>
+            </div>
+          </div>
+
+          <!-- Interactive Map Location Card -->
+          <div class="map-card">
+            <div class="map-header">
+              <span class="map-pin-icon">🗺️</span>
+              <div>
+                <strong>Central Dispatch Center</strong>
+                <small>Maharashtra & MP Regional Farm Collectives</small>
+              </div>
+            </div>
+            <div class="map-visual-box">
+              <div class="map-mockup">
+                <div class="map-marker-pulse"></div>
+                <div class="map-badge">Vedic Roots Hub • Serving 26,000+ PIN Codes</div>
+              </div>
+            </div>
+            <a href="https://maps.google.com/?q=Wardha,Maharashtra,India" target="_blank" class="map-link-btn">
+              Open Farm Location in Google Maps ↗
+            </a>
+          </div>
+
+          <!-- Social Links -->
+          <div class="contact-socials">
+            <span>Connect on Social:</span>
+            <div class="social-links-row">
+              <a href="https://wa.me/919511355866" target="_blank" class="social-pill wa">WhatsApp</a>
+              <a href="https://instagram.com" target="_blank" class="social-pill ig">Instagram</a>
+              <a href="https://youtube.com" target="_blank" class="social-pill yt">YouTube</a>
+              <a href="https://facebook.com" target="_blank" class="social-pill fb">Facebook</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form-col">
+          <div class="contact-form-card">
+            <h3>Send a Message to Our Farm Desk</h3>
+            <p class="small-text" style="color: var(--muted); margin-bottom: 18px;">
+              Fill in your details below and our team will get back to you within 2 hours.
+            </p>
+
+            <form id="contactForm" class="contact-form">
+              <label class="form-group">
+                <span>Your Name *</span>
+                <input type="text" id="contactName" required placeholder="Enter your full name">
+              </label>
+
+              <div class="form-row-2">
+                <label class="form-group">
+                  <span>Mobile Number *</span>
+                  <input type="tel" id="contactPhone" pattern="[0-9]{10}" maxlength="10" required placeholder="10-digit mobile number">
+                </label>
+
+                <label class="form-group">
+                  <span>Email Address</span>
+                  <input type="email" id="contactEmail" placeholder="your@email.com">
+                </label>
+              </div>
+
+              <label class="form-group">
+                <span>Inquiry Subject *</span>
+                <select id="contactSubject" required>
+                  <option value="General Inquiry">General Product Inquiry</option>
+                  <option value="Order Tracking">Order Status / Delivery Inquiry</option>
+                  <option value="Bulk Family Pantry">Bulk Pantry Order (10kg+ / 25kg+)</option>
+                  <option value="Quality & Purity">Purity & Lab Test Verification</option>
+                  <option value="Farmer Partnership">Farmer Partnership / Sourcing</option>
+                </select>
+              </label>
+
+              <label class="form-group">
+                <span>Your Message *</span>
+                <textarea id="contactMessage" rows="4" required placeholder="Tell us how we can help you..."></textarea>
+              </label>
+
+              <button type="submit" class="primary-btn full-width" id="contactSubmitBtn">
+                Send Message to Farm Desk 📤
+              </button>
+            </form>
           </div>
         </div>
       </div>
@@ -535,7 +687,7 @@
         <div class="footer-contact-info">
           <p>📞 Phone / WhatsApp: <a href="https://wa.me/919511355866" id="footerPhoneLink">+91 95113 55866</a></p>
           <p>✉️ Email: <a href="mailto:support@vedicroots.in">support@vedicroots.in</a></p>
-          <p>📍 Operating Pan-India from Maharashtra & Madhya Pradesh</p>
+          <p>📍 Operating Pan-India from Rajasthan</p>
           <p>📜 FSSAI Standards & Food Safety Compliant</p>
           <p>🌾 Natural & Chemical-Free Farming Practices</p>
         </div>
@@ -558,7 +710,9 @@
       <div class="footer-col">
         <h4>Customer Care & Policies</h4>
         <ul class="footer-links">
+          <li><a href="#" id="footerAccountBtn">👤 Customer Account & Orders</a></li>
           <li><a href="#" id="footerTrackBtn">📦 Track My Order</a></li>
+          <li><a href="#contact">📞 Contact Us & Farm Centers</a></li>
           <li><a href="#" id="footerShippingBtn">🚚 Shipping & Delivery Policy</a></li>
           <li><a href="#" id="footerRefundBtn">🔄 Return & Refund Guarantee</a></li>
           <li><a href="#" id="footerPrivacyBtn">🔒 Privacy Policy</a></li>
@@ -692,6 +846,166 @@
     </div>
   </aside>
 
+  <!-- Customer Account / Auth Modal -->
+  <div class="modal" id="accountModal">
+    <div class="modal-card account-modal-card">
+      <button class="modal-close" id="accountClose">×</button>
+      
+      <!-- Logged Out View: Sign In / Register / Forgot Password -->
+      <div id="accountLoggedOutView">
+        <div class="account-header">
+          <span class="badge-pill">VEDIC ROOTS FAMILY</span>
+          <h3 id="accountModalTitle">Welcome to Vedic Roots</h3>
+          <p id="accountModalSubtitle">Sign in to track orders, access saved addresses & enjoy exclusive harvest offers.</p>
+        </div>
+
+        <div class="account-nav-tabs">
+          <button class="account-tab-btn active" data-acc-view="signin" id="tabBtnSignIn">Sign In</button>
+          <button class="account-tab-btn" data-acc-view="register" id="tabBtnRegister">Create Account</button>
+        </div>
+
+        <!-- Form 1: Sign In -->
+        <form id="customerLoginForm" class="account-form active-form">
+          <label class="form-group">
+            <span>Mobile Number or Email *</span>
+            <input type="text" id="loginIdentifier" required placeholder="Enter 10-digit mobile or email">
+          </label>
+          <label class="form-group">
+            <span>Password *</span>
+            <input type="password" id="loginPassword" required placeholder="Enter your password">
+          </label>
+          <div class="form-sub-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="rememberMe" checked>
+              <span>Remember me</span>
+            </label>
+            <a href="#" id="forgotPasswordLink" class="text-link">Forgot Password?</a>
+          </div>
+          <button type="submit" class="primary-btn full-width">Sign In to My Account →</button>
+          <div class="account-switch-prompt">
+            <span>New customer?</span>
+            <button type="button" class="link-btn" id="switchToRegisterBtn">Create your farm account</button>
+          </div>
+        </form>
+
+        <!-- Form 2: Register -->
+        <form id="customerRegisterForm" class="account-form" style="display: none;">
+          <label class="form-group">
+            <span>Full Name *</span>
+            <input type="text" id="regName" required placeholder="Enter your full name">
+          </label>
+          <div class="form-row-2">
+            <label class="form-group">
+              <span>Mobile Number *</span>
+              <input type="tel" id="regPhone" pattern="[0-9]{10}" maxlength="10" required placeholder="10-digit mobile">
+            </label>
+            <label class="form-group">
+              <span>Email Address (Optional)</span>
+              <input type="email" id="regEmail" placeholder="your@email.com">
+            </label>
+          </div>
+          <label class="form-group">
+            <span>Create Password *</span>
+            <input type="password" id="regPassword" minlength="6" required placeholder="At least 6 characters">
+          </label>
+          <label class="form-group">
+            <span>Default Delivery Address (Optional)</span>
+            <textarea id="regAddress" rows="2" placeholder="House/Flat No., Street, City, Pincode"></textarea>
+          </label>
+          <button type="submit" class="primary-btn full-width">Create Farm Account & Join Family →</button>
+          <div class="account-switch-prompt">
+            <span>Already have an account?</span>
+            <button type="button" class="link-btn" id="switchToLoginBtn">Sign in instead</button>
+          </div>
+        </form>
+
+        <!-- Form 3: Forgot Password -->
+        <form id="customerForgotForm" class="account-form" style="display: none;">
+          <div style="background: var(--cream); padding: 12px; border-radius: var(--radius-sm); margin-bottom: 14px; font-size: 0.82rem; color: var(--ink-light);">
+            Enter your registered 10-digit mobile number or email. We will instantly help you recover your password and send a reset OTP via WhatsApp.
+          </div>
+          <label class="form-group">
+            <span>Registered Mobile or Email *</span>
+            <input type="text" id="forgotIdentifier" required placeholder="10-digit mobile or email">
+          </label>
+          <button type="submit" class="primary-btn full-width">Send Password Reset Code</button>
+          <div class="account-switch-prompt">
+            <button type="button" class="link-btn" id="backToLoginFromForgot">← Back to Sign In</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Logged In View: Profile, Orders, Addresses -->
+      <div id="accountLoggedInView" style="display: none;">
+        <div class="customer-profile-banner">
+          <div class="customer-avatar" id="customerAvatar">VR</div>
+          <div class="customer-info">
+            <h3 id="customerDisplayName">Customer Name</h3>
+            <p id="customerDisplayContact">+91 98765 43210 • Vedic Member</p>
+          </div>
+          <button class="secondary-btn logout-btn" id="customerLogoutBtn">Logout 🚪</button>
+        </div>
+
+        <div class="account-inner-tabs">
+          <button class="acc-inner-tab active" data-pane="orders" id="btnAccTabOrders">My Orders (<span id="userOrdersCount">0</span>)</button>
+          <button class="acc-inner-tab" data-pane="address" id="btnAccTabAddress">Saved Address</button>
+          <button class="acc-inner-tab" data-pane="profile" id="btnAccTabProfile">Profile Settings</button>
+        </div>
+
+        <!-- Inner Pane 1: Orders -->
+        <div class="acc-inner-pane active" id="paneUserOrders">
+          <div id="userOrdersListContainer" class="user-orders-list">
+            <!-- Injected by app.js -->
+          </div>
+        </div>
+
+        <!-- Inner Pane 2: Address -->
+        <div class="acc-inner-pane" id="paneUserAddress" style="display: none;">
+          <form id="saveAddressForm" class="account-form">
+            <label class="form-group">
+              <span>Delivery Street Address</span>
+              <textarea id="savedUserStreet" rows="3" placeholder="House/Flat, Street, Landmark" required></textarea>
+            </label>
+            <div class="form-row-2">
+              <label class="form-group">
+                <span>City / Town</span>
+                <input type="text" id="savedUserCity" required placeholder="City">
+              </label>
+              <label class="form-group">
+                <span>Pincode</span>
+                <input type="text" id="savedUserPincode" pattern="[0-9]{6}" maxlength="6" required placeholder="6-digit PIN">
+              </label>
+            </div>
+            <button type="submit" class="primary-btn">Save Delivery Address</button>
+          </form>
+        </div>
+
+        <!-- Inner Pane 3: Profile Settings -->
+        <div class="acc-inner-pane" id="paneUserProfile" style="display: none;">
+          <form id="updateProfileForm" class="account-form">
+            <label class="form-group">
+              <span>Full Name</span>
+              <input type="text" id="profileName" required>
+            </label>
+            <label class="form-group">
+              <span>Mobile Number</span>
+              <input type="tel" id="profilePhone" disabled title="Mobile number is tied to order tracking">
+            </label>
+            <label class="form-group">
+              <span>Email Address</span>
+              <input type="email" id="profileEmail">
+            </label>
+            <label class="form-group">
+              <span>Change Password (leave blank to keep current)</span>
+              <input type="password" id="profileNewPass" placeholder="New password">
+            </label>
+            <button type="submit" class="primary-btn">Update Profile Settings</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Product Quick View Modal -->
   <div class="modal" id="quickViewModal">
     <div class="modal-card quick-view-card">
@@ -708,8 +1022,9 @@
       <button class="modal-close" id="checkoutClose">×</button>
       <div class="checkout-header">
         <span class="badge-pill">SECURE CHECKOUT</span>
-        <h3>Complete Your Order</h3>
+        <h3>Complete Your Farm Order</h3>
         <p>No upfront account required. Your direct farm order will be confirmed immediately.</p>
+        <div id="checkoutAutofillBanner" class="checkout-autofill-banner" style="display:none;"></div>
       </div>
 
       <form id="checkoutForm" class="checkout-form">
@@ -725,7 +1040,7 @@
           </label>
 
           <label class="form-group">
-            <span>Email Address (Optional for invoice)</span>
+            <span>Email Address (For invoice & delivery receipt)</span>
             <input type="email" name="email" id="custEmail" placeholder="your@email.com">
           </label>
 
@@ -757,8 +1072,8 @@
             <label class="payment-radio">
               <input type="radio" name="paymentMethod" value="UPI" checked>
               <div class="radio-content">
-                <strong>⚡ Direct UPI QR Code / Apps</strong>
-                <small>Pay instantly via Google Pay, PhonePe, Paytm or BHIM UPI</small>
+                <strong>⚡ Direct UPI & QR Code</strong>
+                <small>Google Pay, PhonePe, Paytm, BHIM</small>
               </div>
             </label>
 
@@ -766,17 +1081,63 @@
               <input type="radio" name="paymentMethod" value="COD">
               <div class="radio-content">
                 <strong>💵 Cash on Delivery (COD)</strong>
-                <small>Pay cash or UPI directly when your package is delivered</small>
+                <small>Pay upon doorstep delivery</small>
+              </div>
+            </label>
+
+            <label class="payment-radio">
+              <input type="radio" name="paymentMethod" value="Card">
+              <div class="radio-content">
+                <strong>💳 Debit / Credit Card</strong>
+                <small>Visa, Mastercard, RuPay</small>
               </div>
             </label>
 
             <label class="payment-radio">
               <input type="radio" name="paymentMethod" value="WhatsApp">
               <div class="radio-content">
-                <strong>💬 Confirm & Pay on WhatsApp</strong>
-                <small>Our farm desk sends payment link and invoice via WhatsApp</small>
+                <strong>💬 Instant WhatsApp Order</strong>
+                <small>Confirm & pay via WhatsApp helpline</small>
               </div>
             </label>
+          </div>
+
+          <!-- Dynamic UPI QR Sub-Box -->
+          <div class="payment-sub-panel" id="checkoutUpiBox">
+            <div class="upi-qr-card">
+              <div class="upi-qr-image-wrap">
+                <img id="checkoutUpiQrImage" src="" alt="Scan UPI QR Code to Pay" class="upi-qr-img">
+              </div>
+              <div class="upi-qr-text">
+                <strong>Scan & Pay via any UPI App</strong>
+                <p>Scan with GPay, PhonePe, Paytm or BHIM.<br>UPI ID: <code id="checkoutUpiIdText">9511355866@upi</code></p>
+                <div class="upi-app-buttons">
+                  <span class="upi-pill">Google Pay</span>
+                  <span class="upi-pill">PhonePe</span>
+                  <span class="upi-pill">Paytm</span>
+                  <span class="upi-pill">BHIM</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card Sub-Box -->
+          <div class="payment-sub-panel" id="checkoutCardBox" style="display:none;">
+            <div class="card-inputs-grid">
+              <label class="form-group full-col">
+                <span>Card Number</span>
+                <input type="text" id="checkoutCardNum" placeholder="1234 5678 9012 3456" maxlength="19">
+              </label>
+              <label class="form-group">
+                <span>Expiry Date</span>
+                <input type="text" id="checkoutCardExp" placeholder="MM/YY" maxlength="5">
+              </label>
+              <label class="form-group">
+                <span>CVV</span>
+                <input type="password" id="checkoutCardCvv" placeholder="123" maxlength="4">
+              </label>
+            </div>
+            <p class="small-text" style="color: var(--muted); margin-top: 6px;">🔒 256-Bit Bank Grade SSL Encrypted Checkout</p>
           </div>
         </div>
 
@@ -833,87 +1194,249 @@
   <!-- Store Owner / Admin Modal -->
   <div class="modal" id="adminModal">
     <div class="modal-card admin-modal-card">
-      <div class="admin-header">
-        <div>
-          <span class="badge-pill">STORE MANAGEMENT</span>
-          <h3>Business Owner Dashboard</h3>
-        </div>
-        <button class="modal-close" id="adminClose">×</button>
-      </div>
-
-      <div class="admin-tabs">
-        <button class="admin-tab active" data-tab="orders">Orders Ledger (<span id="adminOrdersCount">0</span>)</button>
-        <button class="admin-tab" data-tab="settings">Store Settings & WhatsApp</button>
-        <button class="admin-tab" data-tab="products">Products & Pricing</button>
-      </div>
-
-      <!-- Tab 1: Orders Ledger -->
-      <div class="admin-tab-pane active" id="adminTabOrders">
-        <div class="admin-toolbar">
-          <input type="search" id="adminOrderSearch" placeholder="Search orders by customer or ID...">
-          <button class="secondary-btn" id="exportOrdersCsv">Download CSV</button>
-        </div>
-        <div class="admin-orders-table-wrapper">
-          <table class="admin-table" id="adminOrdersTable">
-            <thead>
-              <tr>
-                <th>Order ID</th>
-                <th>Date</th>
-                <th>Customer</th>
-                <th>Items</th>
-                <th>Total</th>
-                <th>Method</th>
-                <th>Status</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="adminOrdersTableBody">
-              <!-- Rendered via JS -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Tab 2: Store Settings -->
-      <div class="admin-tab-pane" id="adminTabSettings">
-        <form id="adminSettingsForm" class="admin-settings-form">
-          <div class="form-grid">
-            <label class="form-group">
-              <span>Store Brand Name</span>
-              <input type="text" id="settingStoreName" required>
-            </label>
-            <label class="form-group">
-              <span>Business WhatsApp Number (with country code, e.g. 919511355866)</span>
-              <input type="text" id="settingWhatsApp" required>
-            </label>
-            <label class="form-group">
-              <span>UPI ID for Direct QR Payments (e.g. 9511355866@upi)</span>
-              <input type="text" id="settingUpiId" required>
-            </label>
-            <label class="form-group">
-              <span>Free Delivery Minimum Order Amount (₹)</span>
-              <input type="number" id="settingFreeDelivery" min="0" required>
-            </label>
-            <label class="form-group">
-              <span>Standard Delivery Fee for Smaller Orders (₹)</span>
-              <input type="number" id="settingShippingFee" min="0" required>
-            </label>
-            <label class="form-group">
-              <span>Top Announcement Text</span>
-              <input type="text" id="settingAnnouncement">
-            </label>
+      <!-- Admin Passcode Lock Screen -->
+      <div id="adminAuthLock" class="admin-auth-screen">
+        <button class="modal-close" id="adminLockClose">×</button>
+        <div class="admin-lock-card">
+          <div class="lock-icon">🔐</div>
+          <h3>Store Owner Portal</h3>
+          <p>Enter the store management passcode to access orders ledger, catalog inventory & settings.</p>
+          <div class="passcode-input-box">
+            <input type="password" id="adminPasscodeInput" placeholder="Enter admin passcode (default: admin123)">
+            <button class="primary-btn" id="adminUnlockBtn">Unlock Dashboard</button>
           </div>
-          <button class="primary-btn" type="submit">Save Store Settings</button>
-        </form>
+          <small style="color: var(--muted); margin-top: 10px; display: block;">Default administrator passcode: <strong>admin123</strong></small>
+        </div>
       </div>
 
-      <!-- Tab 3: Products & Pricing -->
-      <div class="admin-tab-pane" id="adminTabProducts">
-        <div class="admin-toolbar">
-          <p class="small-text">Quickly modify prices or toggle in-stock status for all organic products.</p>
+      <!-- Main Admin Dashboard View -->
+      <div id="adminDashboardView" style="display: none;">
+        <div class="admin-header">
+          <div>
+            <span class="badge-pill">STORE MANAGEMENT</span>
+            <h3>Business Owner Dashboard</h3>
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <button class="secondary-btn" id="adminLockBtn" style="padding: 6px 12px; font-size: 0.76rem;">Lock 🔒</button>
+            <button class="modal-close" id="adminClose">×</button>
+          </div>
         </div>
-        <div id="adminProductList" class="admin-product-list">
-          <!-- Rendered by JS -->
+
+        <!-- KPI Summary Cards -->
+        <div class="admin-kpi-grid">
+          <div class="admin-kpi-card">
+            <span class="kpi-label">Total Revenue</span>
+            <strong class="kpi-value" id="kpiRevenue">₹0</strong>
+            <small class="kpi-sub" id="kpiRevenueSub">Confirmed sales</small>
+          </div>
+          <div class="admin-kpi-card">
+            <span class="kpi-label">Total Orders</span>
+            <strong class="kpi-value" id="kpiOrders">0</strong>
+            <small class="kpi-sub">Across all regions</small>
+          </div>
+          <div class="admin-kpi-card">
+            <span class="kpi-label">Catalog Products</span>
+            <strong class="kpi-value" id="kpiProducts">9</strong>
+            <small class="kpi-sub">Active farm staples</small>
+          </div>
+          <div class="admin-kpi-card">
+            <span class="kpi-label">Registered Customers</span>
+            <strong class="kpi-value" id="kpiCustomers">0</strong>
+            <small class="kpi-sub">Vedic community</small>
+          </div>
+        </div>
+
+        <div class="admin-tabs">
+          <button class="admin-tab active" data-tab="orders">Orders Ledger (<span id="adminOrdersCount">0</span>)</button>
+          <button class="admin-tab" data-tab="products">Products & Inventory</button>
+          <button class="admin-tab" data-tab="coupons">Promo Coupons (<span id="adminCouponsCount">0</span>)</button>
+          <button class="admin-tab" data-tab="customers">Customers</button>
+          <button class="admin-tab" data-tab="settings">Store Settings & WhatsApp</button>
+        </div>
+
+        <!-- Tab 1: Orders Ledger -->
+        <div class="admin-tab-pane active" id="adminTabOrders">
+          <div class="admin-toolbar">
+            <input type="search" id="adminOrderSearch" placeholder="Search orders by customer, phone or ID...">
+            <button class="secondary-btn" id="exportOrdersCsv">Download CSV 📊</button>
+          </div>
+          <div class="admin-orders-table-wrapper">
+            <table class="admin-table" id="adminOrdersTable">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Date</th>
+                  <th>Customer</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Method</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminOrdersTableBody">
+                <!-- Rendered via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2: Products & Inventory -->
+        <div class="admin-tab-pane" id="adminTabProducts">
+          <div class="admin-toolbar">
+            <p class="small-text">Manage product prices, stock status or add new organic harvest items.</p>
+            <button class="primary-btn" id="toggleAddProductBtn">+ Add New Harvest Product</button>
+          </div>
+
+          <!-- Add Product Collapsible Form -->
+          <div id="adminAddProductBox" style="display: none;" class="admin-sub-card">
+            <h4>Add New Product to Catalog</h4>
+            <form id="adminAddProductForm" class="account-form">
+              <div class="form-row-2">
+                <label class="form-group">
+                  <span>Product Name *</span>
+                  <input type="text" id="newProdName" required placeholder="e.g. Organic Desi Mustard Oil">
+                </label>
+                <label class="form-group">
+                  <span>Category *</span>
+                  <select id="newProdCategory" required>
+                    <option value="Desi Ghee">Desi Ghee</option>
+                    <option value="Wheat & Atta">Wheat & Atta</option>
+                    <option value="Sarso (Mustard)">Sarso (Mustard)</option>
+                    <option value="Chana & Dal">Chana & Dal</option>
+                    <option value="Cow Dung Essentials">Cow Dung Essentials</option>
+                    <option value="Bajra & Juar">Bajra & Juar</option>
+                  </select>
+                </label>
+              </div>
+              <div class="form-row-2">
+                <label class="form-group">
+                  <span>Base Pack Weight/Volume *</span>
+                  <input type="text" id="newProdWeight" required placeholder="e.g. 1 kg or 1 Litre">
+                </label>
+                <label class="form-group">
+                  <span>Price (₹) *</span>
+                  <input type="number" id="newProdPrice" min="1" required placeholder="Price in ₹">
+                </label>
+              </div>
+              <label class="form-group">
+                <span>Product Description *</span>
+                <textarea id="newProdDesc" rows="2" required placeholder="Traditional method, health benefits and purity details..."></textarea>
+              </label>
+              <div style="display: flex; gap: 10px; margin-top: 10px;">
+                <button type="submit" class="primary-btn">Save & Publish Product</button>
+                <button type="button" class="secondary-btn" id="cancelAddProductBtn">Cancel</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="adminProductList" class="admin-product-list">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Tab 3: Promo Coupons -->
+        <div class="admin-tab-pane" id="adminTabCoupons">
+          <div class="admin-toolbar">
+            <p class="small-text">Manage promotional discount codes and welcome vouchers.</p>
+            <button class="primary-btn" id="toggleAddCouponBtn">+ Create New Coupon</button>
+          </div>
+
+          <!-- Add Coupon Box -->
+          <div id="adminAddCouponBox" style="display: none;" class="admin-sub-card">
+            <h4>Create New Promotional Coupon</h4>
+            <form id="adminAddCouponForm" class="account-form">
+              <div class="form-row-2">
+                <label class="form-group">
+                  <span>Coupon Code * (e.g. HARVEST20)</span>
+                  <input type="text" id="newCouponCode" uppercase required placeholder="CODE">
+                </label>
+                <label class="form-group">
+                  <span>Discount Percentage (%)</span>
+                  <input type="number" id="newCouponPercent" min="1" max="90" placeholder="e.g. 15">
+                </label>
+              </div>
+              <div class="form-row-2">
+                <label class="form-group">
+                  <span>Minimum Order Value (₹)</span>
+                  <input type="number" id="newCouponMinOrder" min="0" value="799">
+                </label>
+                <label class="form-group">
+                  <span>Flat Discount Alternative (₹)</span>
+                  <input type="number" id="newCouponFlat" min="0" placeholder="e.g. 150">
+                </label>
+              </div>
+              <label class="form-group">
+                <span>Description / Offer Summary</span>
+                <input type="text" id="newCouponDesc" placeholder="e.g. 15% OFF on harvest orders above ₹799">
+              </label>
+              <div style="display: flex; gap: 10px; margin-top: 10px;">
+                <button type="submit" class="primary-btn">Create Coupon</button>
+                <button type="button" class="secondary-btn" id="cancelAddCouponBtn">Cancel</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="adminCouponsList" class="admin-coupons-grid">
+            <!-- Rendered by app.js -->
+          </div>
+        </div>
+
+        <!-- Tab 4: Customer Accounts -->
+        <div class="admin-tab-pane" id="adminTabCustomers">
+          <div class="admin-toolbar">
+            <p class="small-text">View registered Vedic Roots customer accounts and activity.</p>
+          </div>
+          <div class="admin-orders-table-wrapper">
+            <table class="admin-table" id="adminCustomersTable">
+              <thead>
+                <tr>
+                  <th>Customer Name</th>
+                  <th>Mobile Number</th>
+                  <th>Email</th>
+                  <th>Joined Date</th>
+                  <th>Total Orders</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminCustomersTableBody">
+                <!-- Rendered via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 5: Store Settings -->
+        <div class="admin-tab-pane" id="adminTabSettings">
+          <form id="adminSettingsForm" class="admin-settings-form">
+            <div class="form-grid">
+              <label class="form-group">
+                <span>Store Brand Name</span>
+                <input type="text" id="settingStoreName" required>
+              </label>
+              <label class="form-group">
+                <span>Business WhatsApp Number (with country code, e.g. 919511355866)</span>
+                <input type="text" id="settingWhatsApp" required>
+              </label>
+              <label class="form-group">
+                <span>UPI ID for Direct QR Payments (e.g. 9511355866@upi)</span>
+                <input type="text" id="settingUpiId" required>
+              </label>
+              <label class="form-group">
+                <span>Free Delivery Minimum Order Amount (₹)</span>
+                <input type="number" id="settingFreeDelivery" min="0" required>
+              </label>
+              <label class="form-group">
+                <span>Standard Delivery Fee for Smaller Orders (₹)</span>
+                <input type="number" id="settingShippingFee" min="0" required>
+              </label>
+              <label class="form-group">
+                <span>Top Announcement Text</span>
+                <input type="text" id="settingAnnouncement">
+              </label>
+            </div>
+            <button class="primary-btn" type="submit">Save Store Settings</button>
+          </form>
         </div>
       </div>
     </div>
