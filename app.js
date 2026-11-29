@@ -12,7 +12,7 @@ const DEFAULT_CONFIG = {
   whatsappNumber: "919511355866",
   upiId: "nikhilbijarniya54-1@okaxis",
   payeeName: "Nikhil Bijaraniya",
-  razorpayKeyId: "rzp_test_1DP5mmOlF5G5ag",
+  razorpayKeyId: "",
   freeDeliveryThreshold: 799,
   standardShippingFee: 60,
   announcementText: "🌿 100% CERTIFIED ORGANIC & PESTICIDE-FREE • FREE PAN-INDIA DELIVERY ON ORDERS ABOVE ₹799 • USE CODE ORGANIC10"
@@ -22,7 +22,10 @@ let storeConfig = JSON.parse(localStorage.getItem("organicStoreConfig") || "null
 // Sync verified merchant UPI ID & Payee Name decoded from Google Pay QR
 storeConfig.upiId = "nikhilbijarniya54-1@okaxis";
 storeConfig.payeeName = "Nikhil Bijaraniya";
-if (!storeConfig.razorpayKeyId) storeConfig.razorpayKeyId = DEFAULT_CONFIG.razorpayKeyId;
+if (storeConfig.razorpayKeyId === "rzp_test_1DP5mmOlF5G5ag") {
+  // Clear deprecated placeholder key that triggered 'No appropriate payment method found'
+  storeConfig.razorpayKeyId = "";
+}
 localStorage.setItem("organicStoreConfig", JSON.stringify(storeConfig));
 
 // Official 6 Product Categories for the Farm Catalog with Real Images & Heritage Details
@@ -2589,12 +2592,15 @@ function updateCheckoutUpiQr() {
 
   if (qrImg) {
     // Generate QR with the exact encoded amount for automatic filling upon scan
-    qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(upiUri)}`;
+    qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=${encodeURIComponent(upiUri)}`;
   }
   if (upiIdText) upiIdText.textContent = upiId;
   if (payeeNameEl) payeeNameEl.textContent = payeeName;
   if (amountDisplay) amountDisplay.textContent = money(grandTotal);
-  if (deepLink) deepLink.href = upiUri;
+  if (deepLink) {
+    deepLink.href = upiUri;
+    deepLink.textContent = `📱 Pay ${money(grandTotal)} in GPay / PhonePe / Paytm`;
+  }
 
   const toggleBtn = document.getElementById("toggleOriginalQrBtn");
   const origWrap = document.getElementById("originalQrPhotoWrap");
@@ -2616,6 +2622,11 @@ function setupPaymentOptionToggles() {
       if (val === "Razorpay") {
         if (rpBox) rpBox.style.display = "block";
         if (upiBox) upiBox.style.display = "none";
+        const rzNotice = document.getElementById("razorpayNoticeBox");
+        if (rzNotice) {
+          const hasCustomKey = storeConfig.razorpayKeyId && storeConfig.razorpayKeyId !== "rzp_test_1DP5mmOlF5G5ag" && storeConfig.razorpayKeyId.trim() !== "";
+          rzNotice.style.display = hasCustomKey ? "none" : "block";
+        }
       } else if (val === "UPI") {
         if (rpBox) rpBox.style.display = "none";
         if (upiBox) upiBox.style.display = "block";
@@ -2630,17 +2641,38 @@ function setupPaymentOptionToggles() {
 
 function handleRazorpayPayment(details, order) {
   const { grandTotal } = calculateCartTotals();
-  const key = storeConfig.razorpayKeyId || "rzp_test_1DP5mmOlF5G5ag";
+  const key = (storeConfig.razorpayKeyId || "").trim();
+
+  // If Razorpay Key is not configured or is the obsolete sample key
+  if (!key || key === "rzp_test_1DP5mmOlF5G5ag") {
+    showToast("Razorpay requires your active Merchant Key. Switched to Direct UPI QR with pre-filled amount!", "info", "💡");
+
+    // Automatically switch to UPI radio and show pre-filled QR
+    const upiRadio = document.querySelector('input[name="paymentMethod"][value="UPI"]');
+    if (upiRadio) {
+      upiRadio.checked = true;
+      upiRadio.dispatchEvent(new Event("change"));
+    }
+    const upiBox = document.getElementById("checkoutUpiBox");
+    if (upiBox) {
+      upiBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+    return;
+  }
 
   if (typeof Razorpay === "undefined") {
-    showToast("Razorpay module loading... Order placed with online payment confirmation", "info", "💳");
-    finalizeOrderPlacement(details, order, "Razorpay (Online)");
+    showToast("Razorpay script loading... Switched to Direct UPI QR", "info", "💳");
+    const upiRadio = document.querySelector('input[name="paymentMethod"][value="UPI"]');
+    if (upiRadio) {
+      upiRadio.checked = true;
+      upiRadio.dispatchEvent(new Event("change"));
+    }
     return;
   }
 
   const options = {
     key: key,
-    amount: Math.round(grandTotal * 100), // In paise (e.g. ₹799 = 79900)
+    amount: Math.round(grandTotal * 100), // In paise (e.g. ₹309 = 30900)
     currency: "INR",
     name: storeConfig.storeName,
     description: `Farm Staples Order ${order.id} (${cart.reduce((s, x) => s + x.qty, 0)} items)`,
@@ -2674,8 +2706,7 @@ function handleRazorpayPayment(details, order) {
     },
     modal: {
       ondismiss: function() {
-        showToast("Payment modal dismissed. Your order has been placed as Confirmed.", "info", "💳");
-        finalizeOrderPlacement(details, order);
+        showToast("Payment modal dismissed. You can complete payment via UPI QR or WhatsApp.", "info", "💳");
       }
     }
   };
@@ -2683,12 +2714,23 @@ function handleRazorpayPayment(details, order) {
   try {
     const rzp = new Razorpay(options);
     rzp.on("payment.failed", function(resp) {
-      showToast(`Payment alert: ${resp.error ? resp.error.description : 'Failed to process'}`, "error", "⚠️");
+      const desc = resp.error ? resp.error.description : 'Failed to process';
+      showToast(`Razorpay alert: ${desc}. Switched to Direct UPI QR.`, "error", "⚠️");
+      const upiRadio = document.querySelector('input[name="paymentMethod"][value="UPI"]');
+      if (upiRadio) {
+        upiRadio.checked = true;
+        upiRadio.dispatchEvent(new Event("change"));
+      }
     });
     rzp.open();
   } catch (err) {
     console.error("Razorpay open error", err);
-    finalizeOrderPlacement(details, order);
+    showToast("Unable to open Razorpay gateway. Switched to Direct UPI QR.", "error", "⚠️");
+    const upiRadio = document.querySelector('input[name="paymentMethod"][value="UPI"]');
+    if (upiRadio) {
+      upiRadio.checked = true;
+      upiRadio.dispatchEvent(new Event("change"));
+    }
   }
 }
 
@@ -3237,7 +3279,17 @@ document.addEventListener("DOMContentLoaded", () => {
         if (autofillBanner) autofillBanner.style.display = "none";
       }
 
-      // Generate dynamic UPI QR Code
+      // Ensure UPI option is active by default
+      const upiRadio = document.querySelector('input[name="paymentMethod"][value="UPI"]');
+      if (upiRadio) {
+        upiRadio.checked = true;
+      }
+      const upiBox = document.getElementById("checkoutUpiBox");
+      const rpBox = document.getElementById("checkoutRazorpayBox");
+      if (upiBox) upiBox.style.display = "block";
+      if (rpBox) rpBox.style.display = "none";
+
+      // Generate dynamic UPI QR Code with pre-filled amount
       updateCheckoutUpiQr();
 
       checkoutModal.classList.add("show");

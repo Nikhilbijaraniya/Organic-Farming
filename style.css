@@ -4212,13 +4212,14 @@ h1, h2, h3, h4 {
 }
 
 .upi-qr-img {
-  width: 110px;
-  height: 110px;
-  border: 1px solid var(--border);
+  width: 140px;
+  height: 140px;
+  border: 1.5px solid var(--border);
   border-radius: var(--radius-sm);
   object-fit: contain;
   background: #ffffff;
   display: block;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
 }
 
 .upi-app-buttons {
@@ -4447,10 +4448,10 @@ h1, h2, h3, h4 {
 }
 
 .upi-amount-pill {
-  background: var(--cream);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 8px 10px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  padding: 10px 14px;
   margin: 8px 0;
   font-size: 0.88rem;
 }
